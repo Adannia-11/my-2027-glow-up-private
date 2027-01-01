@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My 2027 glow up</title>
+  <meta name="description" content="A brown, beige and sky blue daily planner and habit tracker for January to March 2027, with a vision board of goals.">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pacifico&family=Nunito:wght@400;600;800&display=swap">
+  <style>
+    :root{--bg:#d6ecf8;--card:#fbf4e8;--fg:#3f2a20;--mute:#6b5344;--line:#d9c3a5;--accent:#6f4328;--on:#fff8ee;--t1:#ead7bb;--t2:#fbf4e8;--t3:#d9bb9f;--sky:#ead7bb;color-scheme:light}
+    body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.45 Nunito,system-ui,sans-serif}
+    *{box-sizing:border-box}[hidden]{display:none!important}
+    main{max-width:34rem;margin:0 auto;padding-block:20px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+    h1{font:400 1.7rem Pacifico,cursive;margin:0;color:var(--accent)}
+    .mute{color:var(--mute);font-size:.9rem}
+    .nav{display:flex;gap:8px;margin:14px 0}
+    button{font:600 .9rem Nunito,system-ui,sans-serif;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:99px;padding:10px 14px;cursor:pointer}
+    button:disabled{opacity:.4;cursor:default}
+    .nav .mid{flex:1}
+    progress{width:100%;height:10px;accent-color:var(--accent)}
+    ul{list-style:none;padding:0;margin:12px 0;background:var(--card);border:1px solid var(--line);border-radius:20px}
+    li+li{border-top:1px solid var(--line)}
+    label{display:flex;gap:12px;padding:14px;cursor:pointer}
+    input{width:24px;height:24px;flex:none;accent-color:var(--accent)}
+    b{display:block;font-weight:600}
+    input:checked+span b{text-decoration:line-through;color:var(--mute)}
+    .stats{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .stats div{background:var(--sky);border:1px solid var(--line);border-radius:20px;padding:12px}
+    .stats strong{display:block;font:400 1.6rem Pacifico,cursive;color:var(--accent);font-variant-numeric:tabular-nums}
+    .brand{font:400 2.2rem Pacifico,cursive;color:var(--accent);text-align:center;margin:0 0 10px}
+    .tabs{display:flex;gap:8px;margin-bottom:16px}.tabs button{flex:1}
+    button[aria-pressed=true]{background:var(--accent);color:var(--on);border-color:var(--accent)}
+    .time{width:3.4rem;flex:none;font-weight:800;color:var(--accent);font-size:.85rem;font-variant-numeric:tabular-nums}
+    label>span:last-child{min-width:0}
+    .board{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .board article{border-radius:20px;padding:14px;background:var(--t1);min-width:0;transform:rotate(-1deg);cursor:pointer}
+    .board article:nth-child(even){transform:rotate(1.2deg)}
+    .board article:nth-child(3n+2){background:var(--t2)}.board article:nth-child(3n){background:var(--t3)}
+    .board i{font-style:normal;font-size:2.6rem;display:block}
+    .board .wide{grid-column:1/-1;text-align:center}
+    .board img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;margin-bottom:8px}
+    .hint{grid-column:1/-1;text-align:center;margin:0}
+    .box{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:12px 0;display:grid;gap:8px}
+    .box input,.box select,.box textarea{font:inherit;width:100%;min-width:0;height:auto;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--fg)}
+    .box textarea{min-height:6rem}
+    .box h2{font:400 1.2rem Pacifico,cursive;color:var(--accent);margin:0}
+    .box button{background:var(--sky)}
+    li{display:flex;align-items:center}li label{flex:1;min-width:0}
+    .x{border:0;background:none;color:var(--mute);padding:10px}
+  </style>
+</head>
+<body>
+<main>
+  <div class="brand">My 2027 glow up ✨</div>
+  <div class="tabs">
+    <button id="tab-today" aria-pressed="true">My day</button>
+    <button id="tab-vision" aria-pressed="false">Vision board</button>
+    <button id="tab-savings" aria-pressed="false">Savings</button>
+  </div>
+
+  <section id="today-view">
+    <h1 id="day"></h1>
+    <div class="mute" id="status">Loading your ticks…</div>
+    <div class="nav"><button id="prev">Previous</button><button class="mid" id="today">Today</button><button id="next">Next</button></div>
+    <progress id="bar" max="1" value="0" aria-label="Tasks done"></progress>
+    <div class="mute" id="count"></div>
+    <ul id="list"></ul>
+    <form class="box" id="addTask">
+      <h2>Add to my day</h2>
+      <input id="tName" required maxlength="80" placeholder="New task" aria-label="New task">
+      <input id="tTime" type="time" aria-label="Time">
+      <button>Add task</button>
+    </form>
+    <div class="box">
+      <h2>My comments</h2>
+      <textarea id="note" maxlength="2000" placeholder="How did today go?" aria-label="Comments for this day"></textarea>
+      <button id="saveNote">Save comment</button><span class="mute" id="noteStatus"></span>
+    </div>
+    <div class="stats">
+      <div><strong id="streak">0</strong>day streak (5 or more ticks)</div>
+      <div><strong id="full">0</strong>complete days</div>
+    </div>
+  </section>
+
+  <section id="vision-view" class="board" hidden>
+    <p class="hint mute" id="pstatus">Tap a card to add a picture from your phone.</p>
+    <input type="file" id="pick" accept="image/*" hidden>
+    <article class="wide"><i>💖</i><b>Happy inside</b><span class="mute">She is becoming who she prayed to be.</span></article>
+    <article><i>🙏</i><b>Closer to God</b><span class="mute">Pray and read scripture daily</span></article>
+    <article><i>📚</i><b>Finish ICAN</b><span class="mute">Pass Skills, then Professional</span></article>
+    <article><i>💻</i><b>Earn remotely</b><span class="mute">A stable $500 a month</span></article>
+    <article><i>💼</i><b>Dream finance job</b><span class="mute">High paying, growing</span></article>
+    <article><i>📈</i><b>Profitable trader</b><span class="mute">$10k, practise on demo first</span></article>
+    <article><i>💰</i><b>First million naira</b><span class="mute">Saved bit by bit</span></article>
+    <article><i>🎓</i><b>MSc scholarship</b><span class="mute">For 2028</span></article>
+    <article><i>📝</i><b>GMAT</b><span class="mute">Aim high, after ICAN</span></article>
+    <article><i>🦷</i><b>Braces</b><span class="mute">My new smile</span></article>
+    <article><i>⚖️</i><b>70kg</b><span class="mute">Strong and healthy</span></article>
+    <article><i>🌸</i><b>Glowing skin</b><span class="mute">Gentle daily care</span></article>
+    <article><i>💪</i><b>Good health</b><span class="mute">Move, rest, nourish</span></article>
+    <article><i>🌺</i><b>Hawaii</b><span class="mute">Birthday trip</span></article>
+    <article><i>📱</i><b>iPad</b><span class="mute">For study and work</span></article>
+    <article><i>👗</i><b>New wardrobe</b><span class="mute">Dress like her</span></article>
+    <article><i>📸</i><b>Show up</b><span class="mute">Post and be up and about</span></article>
+    <form class="box wide" id="addGoal"><h2>Add a goal</h2><input id="gName" required maxlength="60" placeholder="My new goal" aria-label="Goal name"><button>Add goal</button></form>
+  </section>
+
+  <section id="savings-view" hidden>
+    <div id="savings"></div>
+    <form class="box" id="addSave">
+      <h2>New savings target</h2>
+      <input id="sName" required maxlength="60" placeholder="e.g. Braces" aria-label="What are you saving for">
+      <select id="sCur" aria-label="Currency"><option>₦</option><option>$</option></select>
+      <input id="sTarget" type="number" min="1" required placeholder="Target amount" aria-label="Target amount">
+      <button>Add target</button>
+    </form>
+  </section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const START=new Date(2027,0,1),END=new Date(2027,2,31);
+const key=d=>d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+const clamp=d=>d<START?new Date(START):d>END?new Date(END):d;
+const now=()=>{const n=new Date();return new Date(n.getFullYear(),n.getMonth(),n.getDate())};
+const STUDY={1:["Financial Reporting","Public Sector Accounting"],2:["Taxation","Financial Reporting"],3:["Performance Management","Taxation"],4:["Financial Management","Performance Management"],5:["Audit, Assurance and Forensics","Financial Management"],6:["Public Sector Accounting","Audit"]};
+const FIRST={"2027-01-01":"Choose your one service","2027-01-02":"Make sample 1","2027-01-04":"Make sample 2","2027-01-05":"Set up your LinkedIn profile","2027-01-06":"Set up one freelance profile and book the dentist","2027-01-07":"Publish your first post"};
+let items={},cur=clamp(now()),data={},db=null,path="",ready=false,queue=Promise.resolve(),pics={};
+function tasks(d){const extra=Object.entries(items).filter(([,v])=>v.type==="task"&&v.from<=key(d)).map(([k,v])=>[k,v.time||"Any time",v.title,"Added by me"]);return base(d).concat(extra).sort((a,b)=>rank(a[1]).localeCompare(rank(b[1])));}
+function base(d){const w=d.getDay(),t=[["god","05:00","Prayers","Prayer and scripture"]],fast=["fast","19:00","Kitchen closed until 7am","12-hour overnight break from food"],face=["face","20:00","Face massage and skin care","Cleanse, massage, moisturise"],sleep=["sleep","21:30","Sleep","Phone away"],water=["water","All day","Drink water","Sip through the day"];if(w===0)return [...t,["study","10:00","Weekly review","1 hour, after worship"],["earn","16:00","Plan next week","Then rest"],water,fast,face,sleep];const [main,q]=STUDY[w];t.push(["walk","06:00","Morning jog and workout","30 to 45 minutes"],["meal","07:00","Breakfast and sunscreen","Don't skip it"],["study","08:00","ICAN: "+main,(w===6?"3 hours":"2 hours")],["quest","11:30","ICAN: "+q+" questions","1 hour"]);if([1,3,5].includes(w))t.push(["course","13:30","Coursera financial modelling","45 minutes, after lunch"]);t.push(["earn","14:30",FIRST[key(d)]||(w===6?"Improve a sample and post once":"Send 5 applications or pitches and post once"),"Earning work"]);return [...t,water,fast,face,sleep];}
+const rank=t=>/^\d/.test(t)?t:"99"+t;
+const count=d=>tasks(d).filter(t=>(data[key(d)]||{})[t[0]]).length;
+function render(){
+  $("day").textContent=cur.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long"});
+  const list=tasks(cur),done=data[key(cur)]||{},n=count(cur);
+  $("list").replaceChildren(...list.map(([id,time,title,note])=>{
+    const li=document.createElement("li"),l=document.createElement("label"),i=document.createElement("input"),s=document.createElement("span"),b=document.createElement("b"),m=document.createElement("span"),h=document.createElement("span");
+    h.className="time";h.textContent=time;i.type="checkbox";i.id="t-"+id;i.checked=!!done[id];i.disabled=!ready;
+    i.onchange=()=>save(id,i.checked);b.textContent=title;m.className="mute";m.textContent=note;s.append(b,m);l.append(i,h,s);li.append(l);if(items[id])li.append(remover(id));return li;
+  }));
+  extras();
+  $("bar").value=n/list.length;$("count").textContent=n+" of "+list.length+" done"+(n===list.length?". Well done.":"");
+  $("prev").disabled=cur<=START;$("next").disabled=cur>=END;
+  let full=0,streak=0;
+  for(let d=new Date(START);d<=END;d.setDate(d.getDate()+1))if(count(d)===tasks(d).length)full++;
+  const d=clamp(now());if(count(d)<5)d.setDate(d.getDate()-1);while(d>=START&&count(d)>=5){streak++;d.setDate(d.getDate()-1);}
+  $("full").textContent=full;$("streak").textContent=streak;
+}
+function save(id,v){const k=key(cur),done={...(data[k]||{}),[id]:v};data[k]=done;render();try{localStorage.setItem("ticks",JSON.stringify(data));$("status").textContent="Ticks are saved on this device."}catch(e){$("status").textContent="Ticks cannot be saved in this view."}}
+const cardsEl=()=>[...document.querySelectorAll(".board article")];
+let target=null;
+const pid=a=>a.dataset.id||a.querySelector("b").textContent.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+function show(a,src){let img=a.querySelector("img");if(!img){img=document.createElement("img");a.prepend(img)}img.src=src;img.alt=a.querySelector("b").textContent;const i=a.querySelector("i");if(i)i.hidden=true}
+function showAll(){cardsEl().forEach(a=>{if(pics[pid(a)])show(a,pics[pid(a)])})}
+function bind(a){a.tabIndex=0;a.setAttribute("role","button");a.onclick=()=>{target=a;$("pick").click()};a.onkeydown=e=>{if(e.key==="Enter"&&e.target===a)a.click()}}
+cardsEl().forEach(bind);
+$("pick").onchange=async()=>{const f=$("pick").files[0],a=target;$("pick").value="";if(!f||!a)return;try{const im=await createImageBitmap(f),size=480,c=document.createElement("canvas"),m=Math.min(im.width,im.height);c.width=c.height=size;c.getContext("2d").drawImage(im,(im.width-m)/2,(im.height-m)/2,m,m,0,0,size,size);const src=c.toDataURL("image/jpeg",.75),k=pid(a);pics[k]=src;localStorage.setItem("pics",JSON.stringify(pics));show(a,src);$("pstatus").textContent="Picture saved. Tap a card again to change it."}catch(e){$("pstatus").textContent="That picture did not save. Try another picture."}};
+const el=(tag,text,cls)=>{const e=document.createElement(tag);if(text)e.textContent=text;if(cls)e.className=cls;return e};
+function put(id,v){if(v)items[id]=v;else delete items[id];render();try{localStorage.setItem("items",JSON.stringify(items));return Promise.resolve()}catch(e){$("status").textContent="That did not save.";return Promise.reject(e)}}
+function remover(id){const b=el("button","✕","x");b.type="button";b.setAttribute("aria-label","Remove");b.onclick=e=>{e.stopPropagation();if(b.dataset.sure)put(id,null);else{b.dataset.sure=1;b.textContent="Remove?"}};return b}
+const newId=p=>p+"-"+Date.now().toString(36);let shownNote="";
+function extras(){
+  const nk="note-"+key(cur),box=$("note");if(shownNote!==nk||document.activeElement!==box&&!box.dataset.dirty){box.value=items[nk]?items[nk].text:"";if(shownNote!==nk){delete box.dataset.dirty;$("noteStatus").textContent=""}shownNote=nk}
+  document.querySelectorAll(".board article[data-id]").forEach(a=>{if(!items[a.dataset.id])a.remove()});
+  for(const [k,v] of Object.entries(items))if(v.type==="goal"&&!document.querySelector('article[data-id="'+CSS.escape(k)+'"]')){const a=el("article");a.dataset.id=k;a.append(el("i","✨"),el("b",v.title),remover(k));$("addGoal").before(a);bind(a);if(pics[k])show(a,pics[k])}
+  const wrap=$("savings");if(wrap.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")return;
+  const list=Object.entries(items).filter(([,v])=>v.type==="save");wrap.replaceChildren(...list.map(([k,v])=>{const c=el("form",null,"box"),m=n=>v.cur+n.toLocaleString("en-US"),p=el("progress"),i=el("input");p.max=v.target;p.value=v.saved;i.type="number";i.required=true;i.placeholder="Amount to add (use - to correct)";i.setAttribute("aria-label","Amount to add to "+v.title);c.append(el("h2",v.title),p,el("span",m(v.saved)+" of "+m(v.target)+(v.saved>=v.target?". Target reached!":", "+m(v.target-v.saved)+" to go"),"mute"),i,el("button","Add money"),remover(k));c.onsubmit=e=>{e.preventDefault();const n=Number(i.value);i.blur();if(n)put(k,{...v,saved:Math.max(0,v.saved+n)})};return c}));
+  if(!list.length)wrap.append(el("p","No targets yet. Add your first one below, such as braces.","mute"));
+}
+function add(form,make){$(form).onsubmit=e=>{e.preventDefault();const [p,v]=make();put(newId(p),v);e.target.reset()}}
+add("addTask",()=>["task",{type:"task",title:$("tName").value.trim(),time:$("tTime").value,from:key(cur)}]);
+add("addGoal",()=>["goal",{type:"goal",title:$("gName").value.trim()}]);
+add("addSave",()=>["save",{type:"save",title:$("sName").value.trim(),cur:$("sCur").value,target:Number($("sTarget").value),saved:0}]);
+$("note").oninput=()=>{$("note").dataset.dirty=1;$("noteStatus").textContent="Not saved yet"};
+$("saveNote").onclick=()=>{const t=$("note").value;delete $("note").dataset.dirty;put("note-"+key(cur),t?{type:"note",text:t}:null).then(()=>{$("noteStatus").textContent="Saved"})};
+function local(){try{items=JSON.parse(localStorage.getItem("items"))||{}}catch(e){ }try{pics=JSON.parse(localStorage.getItem("pics"))||{};showAll()}catch(e){ }try{data=JSON.parse(localStorage.getItem("ticks"))||{}}catch(e){ }ready=true;$("status").textContent="Ticks are saved on this device.";render()}
+$("prev").onclick=()=>{cur.setDate(cur.getDate()-1);cur=clamp(cur);render()};
+$("next").onclick=()=>{cur.setDate(cur.getDate()+1);cur=clamp(cur);render()};
+$("today").onclick=()=>{cur=clamp(now());render()};
+for(const v of ["today","vision","savings"])$("tab-"+v).onclick=()=>{for(const x of ["today","vision","savings"]){$(x+"-view").hidden=x!==v;$("tab-"+x).setAttribute("aria-pressed",x===v)}};
+local();
+</script>
+</body>
+</html>
